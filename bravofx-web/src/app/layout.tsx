@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans_Thai_Looped, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Noto_Sans_Thai({ subsets: ["thai", "latin"], axes: ["wdth"], variable: "--font-display" });
+const text = IBM_Plex_Sans_Thai_Looped({ subsets: ["thai", "latin"], weight: ["400", "600"], variable: "--font-text" });
 
 export const metadata: Metadata = {
-  title: "BravoFx - เทรดอย่างรายใหญ่ ทำกำไรอย่างยั่งยืน ด้วย ICT & SMC",
-  description: "เรียนเทรดอย่างเป็นระบบไปกับ BravoFx รับฟรี Mini Course และ Indicator สุดพิเศษ",
+  title: "SweepSight อินดิเคเตอร์ CRT สำหรับ TradingView - BravoFx",
+  description: "ตีกรอบราคา จับจังหวะกวาด High/Low แล้วปักธงเมื่อแท่งปิดกลับเข้ากรอบ พร้อมจุด SL และ TP",
 };
 
 export default function RootLayout({
@@ -15,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className={`${inter.className} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+    <html lang="th" className={`${display.variable} ${text.variable}`}>
+      <body>
         {children}
       </body>
     </html>
