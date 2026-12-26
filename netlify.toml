@@ -2,3 +2,7 @@
   base = "bravofx-web"
   command = "npm run build"
   publish = ".next"
+
+# ตัวรัน Next.js บน Netlify ถ้าไม่มีบรรทัดนี้ หน้าเว็บและระบบกรอกรหัสจะไม่ทำงาน
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
