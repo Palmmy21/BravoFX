@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ArticleList from "@/components/ArticleList";
 import LayerChart from "@/components/LayerChart";
 import LineButton from "@/components/LineButton";
 import ReplayChart from "@/components/ReplayChart";
-import { PRICE } from "@/lib/shop";
+import { FULL_PRICE, PRICE } from "@/lib/shop";
 
 const CHECKS = [
   { text: "ราคาไม่ได้ยืนอยู่นอกกรอบ ปิดนอกกรอบไม่เกิน 1 แท่ง", pass: true },
@@ -19,6 +20,7 @@ const FACTS = [
   ["แบบเข้าเทรด", "CRT และ CRT + TBS 3 แบบ: Order Block, FVG, MSS"],
   ["ดูเทรนด์", "ตาราง Bias 4 ไทม์เฟรมในมุมกราฟ"],
   ["สิ่งที่ได้", "โค้ด Pine Script ตัวเต็ม วางใน Pine Editor ได้เลย"],
+  ["การขาย", "ขายขาด รหัสรับโค้ดมีวันหมดอายุ แต่โค้ดที่คัดลอกไปแล้วใช้ได้ตลอด"],
 ];
 
 // ตัวเลขความลึกบนแผนที่ (ตกแต่ง)
@@ -47,7 +49,7 @@ export default function Home() {
               SweepSight คืออินดิเคเตอร์บน TradingView ที่ตีกรอบราคาให้ จับตอนราคากวาด High หรือ Low
               แล้วปักธงเมื่อแท่งปิดกลับเข้ากรอบ พร้อมจุด SL และ TP
             </p>
-            <a href="#buy" className="flag-button">ซื้อ SweepSight</a>
+            <a href="#buy" className="flag-button">ซื้อขาด {PRICE}</a>
           </div>
           <div className="hero-chart">
             <svg className="sea sea-tall" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
@@ -113,8 +115,8 @@ export default function Home() {
         <div className="wrap">
           <div className="big-flag">
             <h2>SweepSight</h2>
-            <p className="price">{PRICE ?? "ทักถามราคา"}</p>
-            <p>โค้ด Pine Script ตัวเต็ม สำหรับ TradingView</p>
+            <p className="price">{PRICE} <s>{FULL_PRICE}</s></p>
+            <p>ขายขาด จ่ายครั้งเดียว ใช้ได้ตลอด ไม่มีรายเดือน</p>
             <LineButton>ทัก LINE เพื่อซื้อ</LineButton>
           </div>
           <ol>
@@ -125,21 +127,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="courses" className="courses">
+      <section className="reading">
         <div className="wrap">
-          <h2>อยากอ่านกราฟเป็นด้วยตัวเอง</h2>
-          <article>
-            <h3>Full Course ICT + SMC</h3>
-            <p>เนื้อหาขั้นสูงครบชุด เข้ากลุ่ม Private ตลอดชีพ พร้อม E-Book สรุป Setup และทุกอย่างใน Mini Course</p>
-            <p className="course-price">990 บาท <s>4,590 บาท</s></p>
-            <LineButton>สมัครทาง LINE</LineButton>
-          </article>
-          <article>
-            <h3>Mini Course</h3>
-            <p>พื้นฐานการเทรดและโครงสร้างราคา สำหรับคนเพิ่งเริ่ม</p>
-            <p className="course-price">ฟรี</p>
-            <Link href="/mini-course" className="text-link">ดู Mini Course</Link>
-          </article>
+          <h2>อยากเข้าใจวิธีคิดก่อน อ่านฟรี</h2>
+          <ArticleList />
         </div>
       </section>
       <Footer />

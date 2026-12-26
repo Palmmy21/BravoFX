@@ -11,7 +11,7 @@ export default function Footer() {
           <Link href="/#features">ในกราฟมีอะไร</Link>
           <Link href="/#buy">ซื้อ SweepSight</Link>
           <Link href="/indicator">กรอกรหัสรับโค้ด</Link>
-          <Link href="/mini-course">Mini Course</Link>
+          <Link href="/articles">บทความ</Link>
           {LINE_URL && <a href={LINE_URL}>ทัก LINE</a>}
         </nav>
         <p>

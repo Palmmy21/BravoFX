@@ -8,6 +8,7 @@ export function useSize<T extends HTMLElement>(initial: { width: number; height:
     if (!ref.current) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
+      if (width === 0) return; // กล่องถูกซ่อนชั่วคราวตอนเปลี่ยนหน้า
       setSize({ width: Math.round(width), height: Math.round(height) });
     });
     observer.observe(ref.current);

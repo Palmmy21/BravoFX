@@ -11,7 +11,8 @@ export default function Navbar() {
       <nav aria-label="เมนูหลัก">
         <Link href="/#features">ในกราฟมีอะไร</Link>
         <Link href="/#grade">เกรดสัญญาณ</Link>
-        <Link href="/#courses">คอร์สเรียน</Link>
+        <Link href="/#buy">ราคา</Link>
+        <Link href="/articles">บทความ</Link>
       </nav>
       <Link href="/indicator" className="nav-code">กรอกรหัสรับโค้ด</Link>
     </header>

@@ -28,7 +28,7 @@ body {
   font: 400 17px/1.7 var(--font-text), "Leelawadee UI", Thonburi, sans-serif;
   overflow-x: clip;
 }
-h1, h2, h3, .price, .score, .brand, .course-price, .flag-button, .line-button {
+h1, h2, h3, .price, .score, .brand, .flag-button, .line-button {
   font-family: var(--font-display), Thonburi, sans-serif;
   font-stretch: 75%;
 }
@@ -199,7 +199,7 @@ a { text-underline-offset: 0.25em; }
 .facts { padding-block: clamp(64px, 9vw, 120px); }
 .facts .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 6%; }
 .facts dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding-block: 15px; border-top: 1px solid var(--rule); }
-.facts dt, .mini dt { font-weight: 600; }
+.facts dt { font-weight: 600; }
 .facts dl { align-self: start; }
 .caution { color: var(--magenta); border: 2px solid var(--magenta); padding: 18px 22px 20px; margin-top: 26px; }
 
@@ -214,6 +214,7 @@ a { text-underline-offset: 0.25em; }
   clip-path: polygon(0 0, 100% 0, 80% 50%, 100% 100%, 0 100%);
 }
 .price { font-size: clamp(40px, 4.6vw, 64px); font-weight: 800; line-height: 1.3; color: #ffe19a; }
+.price s { font-size: 0.5em; font-weight: 600; color: #fff; white-space: nowrap; }
 .big-flag .line-button { margin-top: 24px; color: #1a1206; }
 .big-flag .line-button::before { background: #fff; }
 .line-soon { display: inline-block; margin-top: 20px; padding: 10px 16px; border: 1px solid currentColor; font-weight: 600; }
@@ -223,14 +224,45 @@ a { text-underline-offset: 0.25em; }
 .buy li b { display: block; font-size: 19px; }
 .buy li a { text-decoration: underline; }
 
-/* คอร์ส */
-.courses { background: var(--land); padding-block: clamp(64px, 8vw, 110px); }
-.courses .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 7%; }
-.courses h2 { grid-column: 1 / -1; }
-.courses article { border-top: 2px solid var(--ink); padding-top: 18px; }
-.course-price { font-size: 34px; font-weight: 800; margin-top: 12px; }
-.course-price s { font-size: 21px; font-weight: 400; margin-left: 8px; }
-.courses .line-soon, .courses .line-button { margin-top: 14px; }
+/* บทความ */
+.reading { background: var(--land); padding-block: clamp(64px, 8vw, 110px); }
+.article-list { margin-top: 30px; border-bottom: 1px solid var(--rule); }
+.article-list a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 5%; align-items: baseline; padding-block: 20px; border-top: 1px solid var(--rule); }
+.article-list strong { font: 700 30px/1.35 var(--font-display), Thonburi, sans-serif; font-stretch: 75%; }
+.article-list a:hover strong, .after nav a:hover strong { color: var(--buff); text-decoration: underline; }
+.article-head { background: var(--land); border-bottom: 3px solid var(--buff); }
+.article-head .wrap { max-width: 760px; padding-block: 44px 52px; }
+.article-head p { font-size: 20px; margin-top: 12px; }
+.prose { width: min(760px, 100% - 40px); margin-inline: auto; padding-block: 44px 88px; }
+.prose > p, .prose > ol, .prose > ul, .prose > table { margin-top: 18px; }
+.prose h2 { font-size: clamp(30px, 3.4vw, 40px); margin-top: 60px; }
+.prose h3 { margin-top: 36px; }
+.prose ol { list-style: decimal; padding-left: 1.5em; }
+.prose ul { list-style: square; padding-left: 1.3em; }
+.prose li { padding-left: 4px; }
+.prose li + li { margin-top: 8px; }
+.prose li::marker { color: var(--buff); font-weight: 600; }
+.prose a { color: var(--buff); text-decoration: underline; }
+.prose table { width: 100%; border-collapse: collapse; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); }
+.prose th { font-weight: 600; color: var(--soft); }
+.prose .note { margin-top: 10px; }
+.wide { margin-top: 26px; }
+.sketch { margin-top: 26px; }
+.sketch-chart { height: 320px; background: var(--panel); border: 1px solid var(--ink); overflow: hidden; }
+.sketch figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pair .sketch-chart { height: 270px; }
+.note-text { font: 600 14px var(--font-text), sans-serif; fill: var(--buff); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.tone-good { fill: #22b573; fill-opacity: 0.28; }
+.tone-bad { fill: #ff4d4d; fill-opacity: 0.3; }
+.tone-sweep { fill: var(--magenta); fill-opacity: 0.42; }
+.after { background: var(--deep); padding-block: clamp(52px, 7vw, 88px); }
+.after .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 8%; }
+.after h2 { font-size: 34px; }
+.after nav a { display: block; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.after nav strong { display: block; font-size: 20px; }
+.after div p { margin-block: 10px 22px; }
 
 .footer { background: var(--paper); border-top: 1px solid var(--rule); padding-block: 56px; }
 .footer .wrap { display: grid; grid-template-columns: auto auto minmax(0, 32em); gap: 40px 64px; justify-content: space-between; }
@@ -239,7 +271,7 @@ a { text-underline-offset: 0.25em; }
 .footer a:hover { text-decoration: underline; }
 .footer p { font-size: 15px; }
 
-/* หน้ากรอกรหัส / Mini Course / แอดมิน */
+/* หน้ากรอกรหัส / แอดมิน */
 .page-land { background: var(--land); display: flex; flex-direction: column; min-height: 100svh; }
 .page-land > section { flex: 1; width: min(1240px, 100% - 40px); margin-inline: auto; padding-block: 40px 88px; }
 .redeem { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 7%; align-items: center; }
@@ -276,14 +308,7 @@ a { text-underline-offset: 0.25em; }
 .unlocked figcaption { border-bottom: 1px solid var(--ink); padding: 10px 18px; overflow-wrap: anywhere; }
 .unlocked pre { max-height: 60svh; overflow: auto; padding: 18px; font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; }
 
-.mini { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 8%; align-items: center; }
-.mini .lead, .page-land .fine { color: var(--ink); }
-.mini .fine { margin-top: 12px; }
-.mini .line-button { margin-top: 24px; }
-.mini dl { background: var(--panel); border: 1px solid var(--ink); }
-.mini dl > div { padding: 22px 26px; }
-.mini dl > div + div { border-top: 1px solid var(--rule); }
-.mini dt { font-size: 20px; }
+.page-land .fine { color: var(--ink); }
 
 .admin { min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; background: var(--deep); }
 .admin form { width: min(460px, 100%); display: grid; gap: 20px; }
@@ -303,7 +328,7 @@ a { text-underline-offset: 0.25em; }
   .replay-chart { height: clamp(300px, 46svh, 440px); }
   .nav nav { display: none; }
   .nav { justify-content: space-between; padding-block: 14px; }
-  .layers, .grade .wrap, .facts .wrap, .buy .wrap, .courses .wrap, .redeem, .mini { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .layers, .grade .wrap, .facts .wrap, .buy .wrap, .redeem, .after .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .layers { gap: 0; }
   .layers fieldset { border-left: 0; border-top: 1px solid var(--ink); }
   .layers-chart { background: var(--panel); min-height: 380px; }
@@ -313,7 +338,7 @@ a { text-underline-offset: 0.25em; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .scorecard { grid-template-columns: minmax(0, 1fr); }
+  .scorecard, .article-list a, .pair { grid-template-columns: minmax(0, 1fr); }
   .score { width: auto; font-size: 110px; display: flex; align-items: center; gap: 20px; padding: 16px 22px; }
   .score span { margin: 0; }
   .facts dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
